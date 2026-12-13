@@ -45,7 +45,7 @@ export class ErrorBoundary extends Component<Props, State> {
               }}
               className="btn btn-primary"
             >
-              Reload Page
+              Reload page
             </button>
           </div>
         </div>

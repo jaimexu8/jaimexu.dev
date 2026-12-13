@@ -7,29 +7,33 @@ interface ExperienceProps {
 
 export const Experience = ({ sectionRef }: ExperienceProps) => {
   return (
-    <section ref={sectionRef} className="fade-in-up">
-      <h2>Experience & Education</h2>
+    <section ref={sectionRef} className="section">
+      <h2>Experience & education</h2>
 
-      {EXPERIENCE_DATA.map((item, index) => (
-        <div key={index} className="experience-item">
-          <h3 className="experience-title">{item.title}</h3>
-          <p className="experience-company">{item.company}</p>
-          <p className="experience-date">
-            {item.location ? `${item.location} • ` : ""}
-            {item.date}
-          </p>
-          {item.description && (
-            <div className="experience-description">
-              <ul>
-                {item.description.map((desc, descIndex) => (
-                  <li key={descIndex}>{desc}</li>
-                ))}
-              </ul>
+      <ol className="timeline">
+        {EXPERIENCE_DATA.map((item, index) => (
+          <li
+            key={index}
+            className={index === 0 ? "timeline-item is-current" : "timeline-item"}
+          >
+            <div className="timeline-meta">
+              <span className="timeline-date">{item.date}</span>
+              {item.location && <span>{item.location}</span>}
             </div>
-          )}
-        </div>
-      ))}
+            <div className="timeline-body">
+              <h3>{item.title}</h3>
+              <p className="timeline-company">{item.company}</p>
+              {item.description && (
+                <ul>
+                  {item.description.map((desc, descIndex) => (
+                    <li key={descIndex}>{desc}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </li>
+        ))}
+      </ol>
     </section>
   );
 };
-

@@ -1,6 +1,6 @@
 import shibaTypeImage from "../assets/Shiba Type.png";
 import homemadeHelperImage from "../assets/Homemade Helper.png";
-import type { ExperienceItem, Project, BackgroundCircle } from "../types";
+import type { ExperienceItem, Project } from "../types";
 
 export const MAX_MENU_WIDTH = 768;
 
@@ -23,7 +23,7 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
   {
     title: "Software Engineer Intern",
     company: "Tenon",
-    date: "May 2025 - August 2025",
+    date: "May 2025 – August 2025",
     location: "Indianapolis, IN",
     description: [
       "Architected a customizable form SDK integration in JavaScript, implementing role-based access control.",
@@ -34,7 +34,7 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
   {
     title: "Software Engineer Intern",
     company: "Fundwurx",
-    date: "February 2024 - August 2024",
+    date: "February 2024 – August 2024",
     location: "Philadelphia, PA",
     description: [
       "Deployed 12 client-facing REST APIs using TypeScript and PostgreSQL for event management software.",
@@ -45,7 +45,7 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
   {
     title: "Software Developer",
     company: "Hack the Future",
-    date: "September 2023 - May 2024",
+    date: "September 2023 – May 2024",
     location: "Philadelphia, PA",
     description: [
       "Developed an administrative dashboard to automate data aggregation, eliminating 30+ hours of monthly work.",
@@ -59,36 +59,18 @@ export const PROJECTS_DATA: Project[] = [
   {
     title: "Shiba Type",
     description:
-      "Customizable typing test website with a competitive leaderboard, shop, and selectable themes.",
+      "Customizable typing test with a competitive leaderboard, a shop and selectable themes.",
     image: shibaTypeImage,
-    imageAlt: "Shiba Type Project",
+    imageAlt: "Shiba Type typing test screen",
     githubUrl: "https://github.com/jaimexu8/shibatype",
     demoUrl: "https://shibatype.vercel.app/",
   },
   {
     title: "Homemade Helper",
     description:
-      "A web app that allows user to find recipes and chat with an AI cooking assistant.",
+      "Web app for finding recipes and chatting with an AI cooking assistant.",
     image: homemadeHelperImage,
-    imageAlt: "Homemade Helper Project",
+    imageAlt: "Homemade Helper recipe recommendations screen",
     githubUrl: "https://github.com/jaimexu8/homemade-helper",
   },
-];
-
-export const BACKGROUND_CIRCLES: BackgroundCircle[] = [
-  { className: "bg-circle-1", transformY: 0.3, transformX: 0.15 },
-  { className: "bg-circle-2", transformY: -0.4, transformX: 0.25 },
-  { className: "bg-circle-3", transformY: 0.35, transformX: -0.2 },
-  { className: "bg-circle-4", transformY: -0.25, transformX: 0.3 },
-  { className: "bg-circle-5", transformY: 0.45, transformX: -0.3 },
-  { className: "bg-circle-6", transformY: -0.35, transformX: 0.2 },
-  { className: "bg-circle-7", transformY: 0.5, transformX: -0.4 },
-  { className: "bg-circle-8", transformY: -0.6, transformX: 0.35 },
-  { className: "bg-circle-9", transformY: 0.25, transformX: -0.5 },
-  { className: "bg-circle-10", transformY: -0.45, transformX: 0.6 },
-  { className: "bg-circle-11", transformY: 0.7, transformX: -0.25 },
-  { className: "bg-circle-12", transformY: -0.55, transformX: 0.4 },
-  { className: "bg-circle-13", transformY: 0.8, transformX: -0.3 },
-  { className: "bg-circle-14", transformY: -0.9, transformX: 0.5 },
-  { className: "bg-circle-15", transformY: 0.4, transformX: -0.7 },
 ];

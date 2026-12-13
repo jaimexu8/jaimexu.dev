@@ -2,10 +2,6 @@ import { FC, FormEvent, useState, useEffect } from "react";
 import emailjs from "@emailjs/browser";
 import toast from "react-hot-toast";
 
-interface SendEmailResponse {
-  text: string;
-}
-
 interface SendEmailError {
   text: string;
 }
@@ -72,7 +68,7 @@ export const ContactForm: FC = () => {
 
     try {
       await emailjs.sendForm(serviceId, templateId, e.currentTarget as HTMLFormElement, publicKey);
-      toast.success("Thanks, your email has been sent! I will get back to you when available!");
+      toast.success("Message sent. I'll get back to you soon.");
       setFormData({
         user_name: "",
         user_email: "",
@@ -98,7 +94,6 @@ export const ContactForm: FC = () => {
         id="user_name"
         type="text"
         name="user_name"
-        placeholder="Enter your name..."
         className="form-input"
         value={formData.user_name}
         onChange={(e) => {
@@ -118,7 +113,6 @@ export const ContactForm: FC = () => {
         id="user_email"
         type="email"
         name="user_email"
-        placeholder="Enter your email..."
         className="form-input"
         value={formData.user_email}
         onChange={(e) => {
@@ -137,7 +131,6 @@ export const ContactForm: FC = () => {
       <textarea
         id="message"
         name="message"
-        placeholder="Enter your message..."
         className="form-input message-input"
         value={formData.message}
         onChange={(e) => {
@@ -158,11 +151,10 @@ export const ContactForm: FC = () => {
 
       <button
         type="submit"
-        className="self-start mt-10 px-4 py-2 rounded border-2 border-white text-white hover:bg-white hover:text-black transition disabled:opacity-50 disabled:cursor-not-allowed"
+        className="btn btn-primary"
         disabled={isLoading}
-        aria-label="Send message"
       >
-        {isLoading ? "Sending..." : "Send"}
+        {isLoading ? "Sending…" : "Send message"}
       </button>
     </form>
   );

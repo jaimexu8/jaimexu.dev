@@ -1,83 +1,58 @@
-import { MutableRefObject, useState, useEffect } from "react";
+import { MutableRefObject } from "react";
 import { RESUME_PATH } from "../constants";
 import meImage from "../assets/me.jpeg";
 
 interface HeroProps {
   sectionRef: MutableRefObject<HTMLElement | null>;
+  onContactClick: () => void;
 }
 
-export const Hero = ({ sectionRef }: HeroProps) => {
-  const [displayedText, setDisplayedText] = useState("");
-  const [showCursor, setShowCursor] = useState(true);
-  const fullText = "Hi, I'm Jaime";
+const SKILLS = [
+  {
+    label: "Full stack",
+    value: "React.js, React Native, Next.js, Node.js, Express, PostgreSQL, MongoDB",
+  },
+  { label: "Languages", value: "TypeScript, Java, Python, SQL, C/C++" },
+  { label: "Cloud & infra", value: "AWS, Docker, CI/CD workflows" },
+];
 
-  useEffect(() => {
-    let currentIndex = 0;
-    const typingInterval = setInterval(() => {
-      if (currentIndex < fullText.length) {
-        setDisplayedText(fullText.slice(0, currentIndex + 1));
-        currentIndex++;
-      } else {
-        clearInterval(typingInterval);
-      }
-    }, 100);
-
-    return () => clearInterval(typingInterval);
-  }, []);
-
-  useEffect(() => {
-    const cursorInterval = setInterval(() => {
-      setShowCursor((prev) => !prev);
-    }, 530);
-
-    return () => clearInterval(cursorInterval);
-  }, []);
-
-  const handleResumeClick = () => {
-    window.open(RESUME_PATH, "_blank");
-  };
-
+export const Hero = ({ sectionRef, onContactClick }: HeroProps) => {
   return (
-    <section ref={sectionRef} className="fade-in-up">
-      <div className="hero-content">
-        <div className="hero-text">
-          <h1>
-            {displayedText}
-            <span className="typing-cursor">{showCursor ? "|" : ""}</span>
-          </h1>
-          <p className="text-xl mb-6">
-            I'm a Computer Science undergrad at Purdue University with a track
-            in Software Engineering.
-          </p>
-          <ul className="text-lg mb-6 space-y-2">
-            <li>
-              <strong>Full stack:</strong> React.js, React Native, Next.js,
-              Node.js, Express, PostgreSQL, MongoDB
-            </li>
-            <li>
-              <strong>Languages:</strong> TypeScript, Java, Python, SQL, C/C++
-            </li>
-            <li>
-              <strong>Cloud & infra:</strong> AWS, Docker, CI/CD workflows
-            </li>
-          </ul>
-          <button
-            onClick={handleResumeClick}
+    <section ref={sectionRef} className="hero">
+      <div>
+        <h1>Jaime Xu</h1>
+        <p className="hero-lede">
+          Computer Science undergrad at Purdue University on the Software
+          Engineering track, building full-stack web apps.
+        </p>
+        <dl className="skills">
+          {SKILLS.map((skill) => (
+            <div key={skill.label}>
+              <dt>{skill.label}</dt>
+              <dd>{skill.value}</dd>
+            </div>
+          ))}
+        </dl>
+        <div className="hero-actions">
+          <a
+            href={RESUME_PATH}
+            target="_blank"
+            rel="noopener noreferrer"
             className="btn btn-primary"
-            aria-label="Open resume in new tab"
           >
-            View Resume
+            View resume
+          </a>
+          <button
+            type="button"
+            onClick={onContactClick}
+            className="btn btn-secondary"
+          >
+            Contact
           </button>
         </div>
-        <div className="hero-image">
-          <img
-            src={meImage}
-            alt="Jaime Xu"
-            className="profile-image"
-            loading="eager"
-            style={{ objectPosition: "35% center" }}
-          />
-        </div>
+      </div>
+      <div className="hero-image">
+        <img src={meImage} alt="Jaime Xu" loading="eager" />
       </div>
     </section>
   );

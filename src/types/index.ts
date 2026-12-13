@@ -20,10 +20,3 @@ export interface NavigationLink {
   href: string;
   sectionRef: React.RefObject<HTMLElement>;
 }
-
-export interface BackgroundCircle {
-  className: string;
-  transformY: number;
-  transformX: number;
-}
-

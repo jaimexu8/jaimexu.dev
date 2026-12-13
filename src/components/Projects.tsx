@@ -8,12 +8,9 @@ interface ProjectsProps {
 
 export const Projects = ({ sectionRef }: ProjectsProps) => {
   return (
-    <section ref={sectionRef} className="fade-in-up">
+    <section ref={sectionRef} className="section">
       <h2>Projects</h2>
-      <p className="mb-8">
-        Here are some projects that demonstrate my skills in full-stack
-        development.
-      </p>
+      <p className="section-lede">Full-stack apps, with source on GitHub</p>
 
       <div className="projects-grid">
         {PROJECTS_DATA.map((project, index) => (
@@ -23,4 +20,3 @@ export const Projects = ({ sectionRef }: ProjectsProps) => {
     </section>
   );
 };
-

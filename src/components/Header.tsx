@@ -1,10 +1,7 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import {
-  faBars,
-  faBarsStaggered,
-} from "@fortawesome/free-solid-svg-icons";
+import { faBars, faXmark } from "@fortawesome/free-solid-svg-icons";
 import { MutableRefObject } from "react";
-import { NAVIGATION_LINKS, MAX_MENU_WIDTH } from "../constants";
+import { NAVIGATION_LINKS } from "../constants";
 
 interface HeaderProps {
   isMobile: boolean;
@@ -44,24 +41,29 @@ export const Header = ({
   return (
     <header className="header">
       <div className="nav-container">
+        <a
+          href="#section1"
+          className="wordmark"
+          onClick={(e) => {
+            e.preventDefault();
+            scrollToSection(sectionRefs.section1Ref);
+          }}
+        >
+          Jaime Xu
+        </a>
         {isMobile ? (
-          <div className="flex justify-end cursor-pointer">
-            <button
-              onClick={toggleDropdown}
-              className="text-xl"
-              aria-label={dropdownOpen ? "Close menu" : "Open menu"}
-              aria-expanded={dropdownOpen}
-              aria-controls="mobile-navigation"
-            >
-              {dropdownOpen ? (
-                <FontAwesomeIcon icon={faBarsStaggered} />
-              ) : (
-                <FontAwesomeIcon icon={faBars} />
-              )}
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={toggleDropdown}
+            className="menu-button"
+            aria-label={dropdownOpen ? "Close menu" : "Open menu"}
+            aria-expanded={dropdownOpen}
+            aria-controls="mobile-navigation"
+          >
+            <FontAwesomeIcon icon={dropdownOpen ? faXmark : faBars} />
+          </button>
         ) : (
-          <nav className="navbar" role="navigation" aria-label="Main navigation">
+          <nav className="navbar" aria-label="Main navigation">
             {NAVIGATION_LINKS.map((link) => (
               <a
                 key={link.href}
@@ -70,7 +72,6 @@ export const Header = ({
                   e.preventDefault();
                   scrollToSection(getSectionRef(link.href));
                 }}
-                aria-label={`Navigate to ${link.label} section`}
               >
                 {link.label}
               </a>
@@ -82,7 +83,6 @@ export const Header = ({
         <nav
           id="mobile-navigation"
           className="nav-dropdown"
-          role="navigation"
           aria-label="Mobile navigation"
         >
           {NAVIGATION_LINKS.map((link) => (
@@ -94,7 +94,6 @@ export const Header = ({
                 scrollToSection(getSectionRef(link.href));
                 toggleDropdown();
               }}
-              aria-label={`Navigate to ${link.label} section`}
             >
               {link.label}
             </a>
@@ -104,4 +103,3 @@ export const Header = ({
     </header>
   );
 };
-
