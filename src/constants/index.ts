@@ -36,7 +36,7 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
     date: "February 2024 – December 2024",
     location: "Philadelphia, PA",
     description: [
-      "Deployed 12 client-facing REST APIs in TypeScript, Express, and PostgreSQL, including volunteer event CRUD, timezone scheduling, and LaunchDarkly feature flags, backed by Jest/Supertest integration tests.",
+      "Deployed 5 client-facing REST APIs in TypeScript, Express, and PostgreSQL, including volunteer event CRUD, timezone scheduling, and LaunchDarkly feature flags, backed by Jest/Supertest integration tests.",
       "Increased event signup rates by 25% by shipping end-to-end user interest tracking: a Knex migration, Objection.js model, validated REST API, and a React/Redux onboarding UI with RxJS epics.",
       "Overhauled the volunteer portal with live attendee rosters and spot counters across 40+ events and 700+ hours.",
     ],
