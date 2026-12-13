@@ -29,10 +29,9 @@ export const Hero = ({ sectionRef, onContactClick }: HeroProps) => {
       <div>
         <h1>Jaime Xu</h1>
         <p className="hero-lede">
-          Computer Science graduate from Purdue University. I've interned as a
-          software engineer at Tenon and Fundwurx and led a team of 10
-          developers at Hack the Future. I do my best work owning a feature end
-          to end, from the database and API contract up to the UI.
+          Software engineer and Purdue CS grad. I've interned at Tenon and
+          Fundwurx, and I led a 10-person student team at Hack the Future that
+          built a registration system for a local community center.
         </p>
         <dl className="skills">
           {SKILLS.map((skill) => (
