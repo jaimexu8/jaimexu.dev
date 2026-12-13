@@ -6,12 +6,19 @@ export interface ExperienceItem {
   description?: string[];
 }
 
+export interface ProjectImage {
+  src: string;
+  alt: string;
+}
+
 export interface Project {
   title: string;
-  description: string;
-  image: string;
-  imageAlt: string;
-  githubUrl: string;
+  stack: string[];
+  team?: string;
+  summary: string;
+  highlights: string[];
+  image?: ProjectImage;
+  githubUrl?: string;
   demoUrl?: string;
 }
 
