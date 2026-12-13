@@ -14,7 +14,6 @@ export interface ProjectImage {
 export interface Project {
   title: string;
   stack: string[];
-  team?: string;
   summary: string;
   highlights: string[];
   image?: ProjectImage;

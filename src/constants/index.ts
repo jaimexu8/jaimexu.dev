@@ -16,7 +16,7 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
   {
     title: "Bachelor of Science in Computer Science",
     company: "Purdue University",
-    date: "Expected December 2026",
+    date: "December 2026",
     location: "West Lafayette, IN",
   },
   {
@@ -25,31 +25,31 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
     date: "May 2025 – August 2025",
     location: "Indianapolis, IN",
     description: [
-      "Architected a customizable form SDK integration in JavaScript, implementing role-based access control.",
-      "Enhanced global accessibility across 90+ custom ServiceNow components by integrating multilingual support.",
-      "Collaborated within an Agile/Scrum development environment, participating in daily stand-ups and code reviews.",
+      "Architected a Joyfill form SDK integration in ServiceNow, syncing field edits to tables via debounced saves.",
+      "Designed a structured JSON field-record model replacing PDFs for segmentation, approvals, and audits.",
+      "Implemented multilingual support (i18n) across 90+ custom ServiceNow components with ServiceNow's translate API, unblocking enterprise sales negotiations in non-English markets.",
     ],
   },
   {
     title: "Software Engineer Intern",
     company: "Fundwurx",
-    date: "February 2024 – August 2024",
+    date: "February 2024 – December 2024",
     location: "Philadelphia, PA",
     description: [
-      "Deployed 12 client-facing REST APIs using TypeScript and PostgreSQL for event management software.",
-      "Facilitated management of 40+ events and 700+ service hours by optimizing backend data aggregation.",
-      "Increased event signup rates by 25% by implementing a user interest tracking feature with React and Redux.",
+      "Deployed 12 client-facing REST APIs in TypeScript, Express, and PostgreSQL, including volunteer event CRUD, timezone scheduling, and LaunchDarkly feature flags, backed by Jest/Supertest integration tests.",
+      "Increased event signup rates by 25% by shipping end-to-end user interest tracking: a Knex migration, Objection.js model, validated REST API, and a React/Redux onboarding UI with RxJS epics.",
+      "Overhauled the volunteer portal with live attendee rosters and spot counters across 40+ events and 700+ hours.",
     ],
   },
   {
-    title: "Software Developer",
+    title: "Technical Lead & Full-Stack Developer",
     company: "Hack the Future",
     date: "September 2023 – May 2024",
-    location: "Philadelphia, PA",
+    location: "West Lafayette, IN",
     description: [
-      "Developed an administrative dashboard to automate data aggregation, eliminating 30+ hours of monthly work.",
-      "Engineered a signup form using React, Tailwind CSS, and MUI, processing 2,100+ user registrations.",
-      "Implemented session-based user authentication and authorization to control access to administrative functionalities.",
+      "Led 10 developers building a full-stack platform for a non-profit client, eliminating 30+ monthly manual hours.",
+      "Engineered a 7-stage registration wizard with lifted state and validation guards, processing 2,100+ registrations.",
+      "Built an admin data portal with custom pagination and sub-millisecond client-side Fuse.js fuzzy search.",
     ],
   },
 ];
@@ -86,7 +86,6 @@ export const PROJECTS_DATA: Project[] = [
   {
     title: "Boiler Dining",
     stack: ["React Native", "Expo", "TypeScript", "Node.js", "Express", "MongoDB", "Mapbox"],
-    team: "Team of 4",
     summary:
       "A mobile and web app that shows Purdue students the wait time, crowd level and menu at each dining court. Purdue has no public API for live lines, so the data comes from student reports validated on the server.",
     highlights: [
@@ -95,7 +94,6 @@ export const PROJECTS_DATA: Project[] = [
       "Unblocked the team's web builds, which crashed because react-native-maps depends on native code, with a post-install script that stubs the module on web only.",
       "Set up the backend tests: Jest against an in-memory MongoDB, reset between tests across 11 modules, running in GitHub Actions on every push and pull request.",
     ],
-    githubUrl: "https://github.com/Trevin-Small/boilerdining",
   },
   {
     title: "Unix shell",

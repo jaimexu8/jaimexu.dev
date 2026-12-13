@@ -9,11 +9,18 @@ interface HeroProps {
 
 const SKILLS = [
   {
-    label: "Full stack",
-    value: "React.js, React Native, Next.js, Node.js, Express, PostgreSQL, MongoDB",
+    label: "Languages",
+    value: "JavaScript, TypeScript, Python, Java, C/C++, SQL, Bash, x86‑64 assembly",
   },
-  { label: "Languages", value: "TypeScript, Java, Python, SQL, C/C++" },
-  { label: "Cloud & infra", value: "AWS, Docker, CI/CD workflows" },
+  {
+    label: "Frameworks",
+    value: "React, React Native, Next.js, Node.js, Express, Redux, Django, Flask",
+  },
+  {
+    label: "Cloud & DevOps",
+    value: "AWS, Docker, Kubernetes, Terraform, Ansible, GitHub Actions",
+  },
+  { label: "Databases", value: "PostgreSQL, MongoDB, SQLite, Firebase" },
 ];
 
 export const Hero = ({ sectionRef, onContactClick }: HeroProps) => {
@@ -22,8 +29,10 @@ export const Hero = ({ sectionRef, onContactClick }: HeroProps) => {
       <div>
         <h1>Jaime Xu</h1>
         <p className="hero-lede">
-          Computer Science undergrad at Purdue University on the Software
-          Engineering track, building full-stack web apps.
+          Computer Science graduate from Purdue University. I've interned as a
+          software engineer at Tenon and Fundwurx and led a team of 10
+          developers at Hack the Future. I do my best work owning a feature end
+          to end, from the database and API contract up to the UI.
         </p>
         <dl className="skills">
           {SKILLS.map((skill) => (

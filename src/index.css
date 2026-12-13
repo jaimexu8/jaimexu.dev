@@ -353,7 +353,7 @@ section {
   border: 1px solid var(--text-muted);
 }
 
-.timeline-item.is-current::before {
+.timeline-item.is-featured::before {
   background: var(--accent);
   border-color: var(--accent);
 }
@@ -373,7 +373,7 @@ section {
   color: var(--text-secondary);
 }
 
-.is-current .timeline-date {
+.is-featured .timeline-date {
   color: var(--accent);
 }
 
@@ -415,6 +415,7 @@ section {
 /* PROJECTS */
 .projects {
   display: grid;
+  padding-left: 33px;
 }
 
 .project {
@@ -439,13 +440,6 @@ section {
   flex-direction: column;
   gap: 12px;
   align-self: start;
-}
-
-.project-team {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  line-height: 20px;
-  color: var(--accent);
 }
 
 .project-stack {
@@ -742,6 +736,10 @@ section {
     flex-direction: row;
     flex-wrap: wrap;
     column-gap: 12px;
+  }
+
+  .projects {
+    padding-left: 0;
   }
 
   .project {

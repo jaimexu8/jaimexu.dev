@@ -14,7 +14,7 @@ export const Experience = ({ sectionRef }: ExperienceProps) => {
         {EXPERIENCE_DATA.map((item, index) => (
           <li
             key={index}
-            className={index === 0 ? "timeline-item is-current" : "timeline-item"}
+            className={index === 0 ? "timeline-item is-featured" : "timeline-item"}
           >
             <div className="timeline-meta">
               <span className="timeline-date">{item.date}</span>

@@ -13,7 +13,6 @@ export const ProjectEntry = ({ project }: ProjectEntryProps) => {
   return (
     <article className="project">
       <div className="project-meta">
-        {project.team && <p className="project-team">{project.team}</p>}
         <ul className="project-stack" aria-label="Built with">
           {project.stack.map((tech) => (
             <li key={tech}>{tech}</li>
